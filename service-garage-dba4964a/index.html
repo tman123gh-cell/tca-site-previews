@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Service Garage | Homepage Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F9F8F5;
+      --surface: #EAEFF4;
+      --dark: #142130;
+      --dark-alt: #1D2F44;
+      --ink: #18222D;
+      --muted: #515E6B;
+      --accent: #B85E2B;
+      --accent-hover: #984C21;
+      --accent-ink: #FFFFFF;
+      --border: #D6DFE8;
+      --photo-grade: contrast(1.03) saturate(0.92);
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    .container {
+      width: min(1140px, 100% - 40px);
+      margin-inline: auto;
+    }
+
+    /* Top private preview bar */
+    .preview-bar {
+      background: var(--dark);
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 13px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .preview-bar .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 16px;
+      align-items: center;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: none;
+      gap: 28px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    .header-cta {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 2px;
+      white-space: nowrap;
+    }
+
+    /* Single refined motion moment: subtle hero entrance reveal */
+    @keyframes heroReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-reveal {
+      animation: heroReveal 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-reveal { animation: none; }
+    }
+
+    /* Hero: Mobile-first above-the-fold clarity */
+    .hero {
+      padding: clamp(24px, 4vw, 68px) 0 clamp(40px, 6vw, 84px);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+      max-width: 16ch;
+    }
+    .hero-sub {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: clamp(0.98rem, 2.2vw, 1.12rem);
+      max-width: 52ch;
+    }
+    .facts-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      margin: 0 0 22px;
+      font-size: 0.92rem;
+    }
+    .fact-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .fact-label {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .fact-val {
+      color: var(--muted);
+    }
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 15px 28px;
+      border-radius: 4px;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+      width: 100%;
+    }
+    .cta-primary:hover { background: var(--accent-hover); }
+    .cta-primary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+    .hero-media {
+      position: relative;
+      margin: 0;
+    }
+    .hero-media img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 4px;
+      filter: var(--photo-grade);
+    }
+    .photo-note {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Full-width Praise & Story Band */
+    .praise-band {
+      background: var(--dark);
+      color: #F6F4EF;
+      padding: clamp(56px, 8vw, 96px) 0;
+    }
+    .praise-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .praise-band h2 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      line-height: 1.15;
+      margin: 0 0 16px;
+      max-width: 18ch;
+    }
+    .praise-quote {
+      margin: 0;
+      font-size: 1.08rem;
+      color: rgba(246, 244, 239, 0.84);
+      max-width: 56ch;
+    }
+    .praise-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .praise-list li {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 1rem;
+      color: #F6F4EF;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .praise-list li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex: 0 0 8px;
+    }
+
+    /* Editorial Photo Strip */
+    .gallery-section {
+      padding: clamp(60px, 8vw, 100px) 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px 24px;
+      margin-bottom: 32px;
+    }
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      line-height: 1.15;
+      margin: 0;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 48ch;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .photo-tile {
+      margin: 0;
+    }
+    .photo-tile img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 4px;
+      filter: var(--photo-grade);
+    }
+    .photo-tile figcaption {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Enquiry & Hours Section */
+    .contact-section {
+      padding: clamp(60px, 8vw, 104px) 0;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .contact-info h2 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+      line-height: 1.15;
+      margin: 0 0 14px;
+    }
+    .contact-info p {
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 46ch;
+    }
+    .detail-block {
+      padding: 18px 0;
+      border-top: 1px solid var(--border);
+    }
+    .detail-block:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+    .detail-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .enquiry-panel {
+      background: var(--surface);
+      padding: clamp(24px, 4vw, 38px);
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    .enquiry-panel h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.45rem;
+      margin: 0 0 8px;
+    }
+    .enquiry-panel .panel-note {
+      margin: 0 0 22px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 1rem;
+    }
+    .field input:focus, .field textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .field textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+    .form-feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 4px;
+      background: var(--dark);
+      color: #F6F4EF;
+      font-size: 0.94rem;
+      display: none;
+    }
+    .form-feedback.visible { display: block; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--dark);
+      color: rgba(255, 255, 255, 0.78);
+      padding: 32px 0;
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .cta-primary { width: auto; }
+      .facts-strip { grid-template-columns: 1fr 1fr; }
+      .photo-grid { grid-template-columns: repeat(3, 1fr); }
+      .praise-grid { grid-template-columns: 1.1fr 0.9fr; gap: 56px; }
+      .contact-grid { grid-template-columns: 0.95fr 1.05fr; gap: 56px; }
+    }
+    @media (min-width: 960px) {
+      .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 52px; }
+      .hero-media img { aspect-ratio: 4 / 3; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div class="container">
+      <span>Private homepage preview prepared for Service Garage</span>
+      <span>Stock preview photography shown (swapped for your real photos on launch)</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">Service Garage</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#reputation">Reviews</a>
+        <a href="#work">Gallery</a>
+        <a href="#enquiry">Hours &amp; Contact</a>
+      </nav>
+      <a href="#enquiry" class="header-cta">Request a Callback</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid hero-reveal">
+        <div>
+          <h1>Trusted local mot testing in Southend-on-Sea</h1>
+          <p class="hero-sub">Direct, helpful service from Service Garage with clear quotes and prompt local support.</p>
+          <div class="facts-strip" aria-label="Location and opening hours">
+            <div class="fact-row">
+              <span class="fact-label">Where:</span>
+              <span class="fact-val">4 Towerfield Close, Southend-on-Sea, Essex SS3 9QP</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">Hours:</span>
+              <span class="fact-val">Mon to Fri 08:30 to 17:30</span>
+            </div>
+          </div>
+          <a href="#enquiry" class="cta-primary" id="hero-cta">Request a Callback</a>
+        </div>
+        <figure class="hero-media">
+          <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=1600&amp;q=82" alt="Welcoming local studio and client consultation space" loading="eager" decoding="sync">
+          <figcaption class="photo-note">Preview stock photo, replaced with your own photography before going live.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="praise-band" id="reputation">
+      <div class="container praise-grid">
+        <div>
+          <h2>Why local customers come back to Service Garage</h2>
+          <p class="praise-quote">Customers regularly highlight over 65 years of trusted local garage service, honest mechanical advice, and reliable MOT and tyre turnaround when recommending Service Garage across Southend-on-Sea, Essex.</p>
+        </div>
+        <ul class="praise-list" aria-label="Customer highlights">
+          <li>Over 65 years of trusted local garage service</li>
+          <li>Honest mechanical advice</li>
+          <li>Reliable MOT</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <h2>A clear look at what you do</h2>
+          <p>Curated preview photography matched to one colour grade. Your own real team and project photos drop straight into this layout.</p>
+        </div>
+        <div class="photo-grid">
+        <figure class="photo-tile">
+          <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Small business team discussing a customer project" loading="eager" decoding="sync">
+          <figcaption>Clear advice before any work starts</figcaption>
+        </figure>
+        <figure class="photo-tile">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Colleagues planning local bookings and delivery" loading="eager" decoding="sync">
+          <figcaption>Reliable scheduling and honest communication</figcaption>
+        </figure>
+        <figure class="photo-tile">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Careful project notes and estimate documentation" loading="eager" decoding="sync">
+          <figcaption>Transparent quotes with no hidden extras</figcaption>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="enquiry">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h2>Visit, call, or send a quick message</h2>
+          <p>Everything a local customer needs to find Service Garage and get in touch from their phone in seconds.</p>
+          <div class="detail-block">
+            <p class="detail-title">Opening hours</p>
+            <p class="detail-copy">Mon to Fri 08:30 to 17:30</p>
+          </div>
+          <div class="detail-block">
+            <p class="detail-title">Address and service area</p>
+            <p class="detail-copy">4 Towerfield Close, Southend-on-Sea, Essex SS3 9QP</p>
+          </div>
+          <div class="detail-block">
+            <p class="detail-title">Direct email</p>
+            <p class="detail-copy">info@servicegarage.co.uk</p>
+          </div>
+        </div>
+
+        <div class="enquiry-panel">
+          <h3>Send a quick enquiry</h3>
+          <p class="panel-note">Leave a few details below and our local team will get back to you promptly.</p>
+          <form id="demo-enquiry-form" novalidate>
+            <div class="field">
+              <label for="cust-name">Your name</label>
+              <input id="cust-name" name="name" type="text" autocomplete="name" placeholder="Alex Patel" required>
+            </div>
+            <div class="field">
+              <label for="cust-contact">Phone or email</label>
+              <input id="cust-contact" name="contact" type="text" placeholder="07700 900123 or name@example.co.uk" required>
+            </div>
+            <div class="field">
+              <label for="cust-message">How can we help?</label>
+              <textarea id="cust-message" name="message" placeholder="Brief details, postcode, and preferred time" required></textarea>
+            </div>
+            <button type="submit" class="cta-primary" id="form-submit-btn">Request a Callback</button>
+            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Service Garage</span>
+      <span>Private preview built by Tyler Chase Automations</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('demo-enquiry-form');
+      var feedback = document.getElementById('form-feedback');
+      if (!form || !feedback) return;
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var name = (document.getElementById('cust-name').value || '').trim();
+        var contact = (document.getElementById('cust-contact').value || '').trim();
+        var message = (document.getElementById('cust-message').value || '').trim();
+        if (!name || !contact || !message) {
+          feedback.textContent = 'Please fill in your name, contact details, and a short message.';
+          feedback.classList.add('visible');
+          return;
+        }
+        feedback.textContent = 'Preview confirmation: thank you, ' + name + '. On the live site, this enquiry goes straight to ' + "Service Garage" + ' (' + "info@servicegarage.co.uk" + ').';
+        feedback.classList.add('visible');
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
